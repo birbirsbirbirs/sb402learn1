@@ -4,13 +4,21 @@
 
 - Java 25, Gradle 9.5.1 (wrapper)
 - PostgreSQL via Docker: `docker compose up -d` (port 5432, db `mydatabase`, user `myuser`, password `secret`)
+- **Before running `./gradlew test` or `./gradlew build`, start PostgreSQL first**: Failing to start postgres causes integration tests to fail silently or hang.
+
+## Quick start
+
+1. `docker compose up -d` — Start PostgreSQL
+2. `./gradlew spotlessApply` — Format sources
+3. `./gradlew build` — Run full build with tests, NullAway, Spotless
 
 ## Key commands
 
 | Command | Purpose |
 |---|---|
-| `./gradlew build` | Full build incl. tests, NullAway, Spotless |
-| `./gradlew test` | Run all tests (JUnit 5) |
+| `./gradlew build` | Full build incl. tests, NullAway, Spotless (requires postgres running) |
+| `./gradlew test` | Run all tests (JUnit 5); requires postgres running |
+| `./gradlew test --tests com.example.sb402learn1.controller.HeroControllerTest` | Run single test class |
 | `./gradlew spotlessApply` | Format Java sources (Google Java Format) |
 | `./gradlew spotlessCheck` | Verify formatting only |
 | `docker compose down` | Stop Postgres |
@@ -21,7 +29,7 @@
 - Virtual threads enabled (`spring.threads.virtual.enabled: true`)
 - All HTTP endpoints require authentication (in-memory user `admin`/`admin`, basic auth or form login)
 - CSRF disabled
-- JPA with PostgreSQL, `ddl-auto: create-drop`
+- JPA with PostgreSQL, `ddl-auto: create-drop` (schema recreated on every test run)
 - Single Gradle module (not a multi-project build), root project name `sb402learn1`
 
 ## Code conventions
