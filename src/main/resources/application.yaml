@@ -1,6 +1,10 @@
 spring:
   application:
     name: sb402learn1
+  cloud:
+    config:
+      import-check:
+        enabled: false
   datasource:
     url: jdbc:postgresql://localhost:5432/mydatabase
     username: myuser
