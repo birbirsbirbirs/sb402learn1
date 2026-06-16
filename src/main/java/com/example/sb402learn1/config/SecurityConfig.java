@@ -19,7 +19,9 @@ public class SecurityConfig {
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-    http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+    http.authorizeHttpRequests(
+            auth ->
+                auth.requestMatchers("/actuator/refresh").permitAll().anyRequest().authenticated())
         .httpBasic(Customizer.withDefaults())
         .formLogin(Customizer.withDefaults())
         .csrf(csrf -> csrf.disable());

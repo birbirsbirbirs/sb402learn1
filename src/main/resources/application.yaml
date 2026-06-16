@@ -17,6 +17,10 @@ spring:
       enabled: always
 
 management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh
   tracing:
     export:
       enabled: false

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "sb402learn1-mcp": {
+      "type": "local",
+      "description": "Gradle project tools: build, test, search classes, check config properties",
+      "command": ["node", ".opencode/spring-boot-mcp.mjs"],
+      "enabled": true,
+      "timeout": 120000,
+      "environment": {
+        "SEARCH_ROOTS": "src/main src/test",
+        "CONFIG_PROP_ROOTS": "src/main"
+      }
+    },
+    "spring-framework-mcp": {
+      "type": "local",
+      "description": "Spring Framework 7.0.x: compile, test, search sources, find classes across modules",
+      "command": ["node", ".opencode/spring-framework-mcp.mjs"],
+      "enabled": true,
+      "timeout": 300000,
+      "environment": {}
+    }
+  },
+  "tools": {
+    "sb402learn1-mcp_*": true,
+    "spring-framework-mcp_*": true
+  }
+}
