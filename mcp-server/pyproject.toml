@@ -1,0 +1,11 @@
+[project]
+name = "spring-boot-mcp"
+version = "0.1.0"
+description = "MCP server for Spring Boot project introspection"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+]
+
+[tool.uv]
+dev-dependencies = []

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "spring-boot": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/Users/surajgurung/IdeaProjects/sb402learn1/mcp-server",
+        "run",
+        "server.py"
+      ]
+    }
+  }
+}
